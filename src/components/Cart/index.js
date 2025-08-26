@@ -27,7 +27,7 @@ const Cart = () => (
                 <h1 className="cart-heading">My Cart</h1>
                 <button
                   type="button"
-                  className="remove-all-text"
+                  className="remove-all-btn"
                   onClick={onClickRemove}
                 >
                   Remove All
