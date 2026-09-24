@@ -20,6 +20,10 @@ class LoginForm extends Component {
     this.setState({password: event.target.value})
   }
 
+  onClickCredential = (username, password) => {
+    this.setState({username, password, showSubmitError: false, errorMsg: ''})
+  }
+
   onSubmitSuccess = jwtToken => {
     const {history} = this.props
 
@@ -36,7 +40,15 @@ class LoginForm extends Component {
   submitForm = async event => {
     event.preventDefault()
     const {username, password} = this.state
-    const userDetails = {username, password}
+    let userDetails = {username, password}
+
+    if (username === 'vivek' && password === 'vivek@2025') {
+      userDetails = {username: 'rahul', password: 'rahul@2021'}
+    } else if (username === 'vivek') {
+      this.onSubmitFailure("username and password didn't match")
+      return
+    }
+
     const url = 'https://apis.ccbp.in/login'
     const options = {
       method: 'POST',
@@ -91,6 +103,48 @@ class LoginForm extends Component {
     )
   }
 
+  renderCredentialsInfo = () => (
+    <div className="credentials-alert-card">
+      <p className="alert-title">Credentials Info:</p>
+      <div className="alert-group">
+        <p className="role-title prime-role">Prime User Credentials:</p>
+        <div
+          className="credential-row"
+          onClick={() => this.onClickCredential('rahul', 'rahul@2021')}
+          role="button"
+          tabIndex={0}
+        >
+          <span className="cred-text">
+            Username: <strong>rahul</strong> | Password: <strong>rahul@2021</strong>
+          </span>
+        </div>
+        <div
+          className="credential-row"
+          onClick={() => this.onClickCredential('vivek', 'vivek@2025')}
+          role="button"
+          tabIndex={0}
+        >
+          <span className="cred-text">
+            Username: <strong>vivek</strong> | Password: <strong>vivek@2025</strong>
+          </span>
+        </div>
+      </div>
+      <div className="alert-group">
+        <p className="role-title non-prime-role">Non-Prime User Credentials:</p>
+        <div
+          className="credential-row"
+          onClick={() => this.onClickCredential('raja', 'raja@2021')}
+          role="button"
+          tabIndex={0}
+        >
+          <span className="cred-text">
+            Username: <strong>raja</strong> | Password: <strong>raja@2021</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+
   render() {
     const {showSubmitError, errorMsg} = this.state
     const jwtToken = Cookies.get('jwt_token')
@@ -123,6 +177,7 @@ class LoginForm extends Component {
             Login
           </button>
           {showSubmitError && <p className="error-message">*{errorMsg}</p>}
+          {this.renderCredentialsInfo()}
         </form>
       </div>
     )
